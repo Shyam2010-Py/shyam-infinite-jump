@@ -1,4 +1,3 @@
--- Shyam Infinite Jump — loader v2.1
 local SOURCES = {
     "https://raw.githubusercontent.com/Shyam2010-Py/shyam-infinite-jump/main/dist/ShyamInfiniteJump.lua",
     "https://cdn.jsdelivr.net/gh/Shyam2010-Py/shyam-infinite-jump@main/dist/ShyamInfiniteJump.lua",
