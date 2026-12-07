@@ -1,8 +1,3 @@
---========================================================
--- SHYAM INFINITE JUMP V2.0.0
--- Developed by Shyam
--- Mobile UI | Themes | Settings | Jump Counter | Speed
---========================================================
 
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
@@ -17,9 +12,6 @@ local function log(...)
     if DEBUG then print("[Shyam]", ...) end
 end
 
---========================================================
--- CLEANUP
---========================================================
 if _G.ShyamV111Cleanup then
     pcall(_G.ShyamV111Cleanup)
 end
@@ -33,9 +25,6 @@ local function Connect(signal, callback)
     return connection
 end
 
---========================================================
--- CONFIG
---========================================================
 local Enabled = false
 local JumpCount = 0
 local LastJump = 0
@@ -52,9 +41,6 @@ local Themes = {
 
 local Theme = Themes.Purple
 
---========================================================
--- HELPERS
---========================================================
 local function Create(class, properties, parent)
     local object = Instance.new(class)
     for key, value in pairs(properties) do
@@ -82,9 +68,6 @@ local function Animate(object, properties, duration, style, direction)
     return tween
 end
 
---========================================================
--- GUI
---========================================================
 local GUI = Create("ScreenGui", {
     Name = "ShyamV111",
     ResetOnSpawn = false,
@@ -92,9 +75,6 @@ local GUI = Create("ScreenGui", {
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 }, PlayerGui)
 
---========================================================
--- MAIN WINDOW
---========================================================
 local Main = Create("Frame", {
     Name = "MainWindow",
     Size = UDim2.fromOffset(300, 370),
@@ -106,9 +86,6 @@ Round(Main, 16)
 
 local Border = Create("UIStroke", { Color = Theme, Thickness = 2 }, Main)
 
---========================================================
--- HEADER
---========================================================
 local Header = Create("Frame", {
     Size = UDim2.new(1, 0, 0, 65),
     BackgroundTransparency = 1
@@ -175,9 +152,6 @@ local MinimizeButton = HeaderButton("−", UDim2.new(1, -120, 0, 12), Color3.fro
 local SettingsButton = HeaderButton("⚙", UDim2.new(1, -80, 0, 12), Color3.fromRGB(65, 55, 85))
 local CloseButton = HeaderButton("×", UDim2.new(1, -40, 0, 12), Color3.fromRGB(170, 55, 70))
 
---========================================================
--- JUMP TOGGLE
---========================================================
 local JumpButton = Create("TextButton", {
     Size = UDim2.new(1, -24, 0, 48),
     Position = UDim2.fromOffset(12, 77),
@@ -189,9 +163,6 @@ local JumpButton = Create("TextButton", {
 }, Main)
 Round(JumpButton, 11)
 
---========================================================
--- COUNTER
---========================================================
 local CounterPanel = Create("Frame", {
     Size = UDim2.new(1, -24, 0, 55),
     Position = UDim2.fromOffset(12, 135),
@@ -233,9 +204,6 @@ local ResetButton = Create("TextButton", {
 }, CounterPanel)
 Round(ResetButton, 8)
 
---========================================================
--- FOOTER
---========================================================
 Create("TextLabel", {
     Size = UDim2.new(1, -20, 0, 20),
     Position = UDim2.fromOffset(10, 340),
@@ -246,9 +214,6 @@ Create("TextLabel", {
     Font = Enum.Font.Gotham
 }, Main)
 
---========================================================
--- SETTINGS WINDOW
---========================================================
 local Settings = Create("Frame", {
     Name = "SettingsWindow",
     Size = UDim2.fromOffset(270, 220),
@@ -292,9 +257,6 @@ local SettingsMinimize = Create("TextButton", {
 }, Settings)
 Round(SettingsMinimize, 9)
 
---========================================================
--- THEME OPTIONS
---========================================================
 Create("TextLabel", {
     Size = UDim2.new(1, -24, 0, 24),
     Position = UDim2.fromOffset(12, 50),
@@ -342,9 +304,6 @@ end
 
 ApplyTheme(Theme, "Purple")
 
---========================================================
--- TRANSPARENCY CONTROL
---========================================================
 local TransparencyButton = Create("TextButton", {
     Size = UDim2.new(1, -24, 0, 38),
     Position = UDim2.fromOffset(12, 137),
@@ -376,9 +335,6 @@ local function ApplyTransparency()
         .. tostring(math.floor(Transparency * 100)) .. "%"
 end
 
---========================================================
--- FLOATING BUTTON
---========================================================
 local Floating = Create("TextButton", {
     Name = "FloatingButton",
     Size = UDim2.fromOffset(55, 55),
@@ -392,9 +348,6 @@ local Floating = Create("TextButton", {
 }, GUI)
 Round(Floating, 100)
 
---========================================================
--- SPEED SETTINGS
---========================================================
 local DefaultWalkSpeed = 16
 local SelectedSpeed = 16
 
@@ -477,9 +430,6 @@ local ResetSpeedButton = Create("TextButton", {
 }, SpeedPanel)
 Round(ResetSpeedButton, 9)
 
---========================================================
--- HUMANOID HELPERS
---========================================================
 local function GetHumanoid()
     local character = Player.Character
     if not character then return nil end
@@ -489,7 +439,6 @@ end
 local function CaptureDefaultSpeed(character)
     local humanoid = character:WaitForChild("Humanoid", 10)
     if not humanoid or Destroyed then return end
-    -- retry until the game settles the real default (up to 3s)
     local deadline = os.clock() + 3
     while os.clock() < deadline and not Destroyed and humanoid.Parent do
         task.wait(0.25)
@@ -509,9 +458,6 @@ Connect(Player.CharacterAdded, function(character)
     task.spawn(CaptureDefaultSpeed, character)
 end)
 
---========================================================
--- JUMP ENGINE (tap-only infinite jump)
---========================================================
 local function DoJump()
     if Destroyed or not Enabled then return end
     local now = os.clock()
@@ -525,13 +471,8 @@ local function DoJump()
     humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 end
 
--- JumpRequest fires once per press, not on hold. That is what makes this
--- tap-only: holding the button does not re-fire it, so no burst.
 Connect(UIS.JumpRequest, DoJump)
 
---========================================================
--- UI WIRING
---========================================================
 Connect(JumpButton.Activated, function()
     Enabled = not Enabled
     if Enabled then
@@ -566,9 +507,6 @@ Connect(TransparencyButton.Activated, function()
     ApplyTransparency()
 end)
 
---========================================================
--- MINIMIZE / REOPEN
---========================================================
 local function MinimizeMenu()
     Settings.Visible = false
     Main.Visible = false
@@ -586,9 +524,6 @@ Connect(MinimizeButton.Activated, MinimizeMenu)
 Connect(SettingsMinimize.Activated, MinimizeMenu)
 Connect(Floating.Activated, ReopenMenu)
 
---========================================================
--- DRAG
---========================================================
 local function MakeDraggable(object, handle)
     local dragging = false
     local dragInput = nil
@@ -630,7 +565,6 @@ end
 
 MakeDraggable(Main, DragHandle)
 
--- Settings drag: reuse the title bar
 local SettingsDragHandle = Create("Frame", {
     Size = UDim2.new(1, -80, 0, 44),
     BackgroundTransparency = 1,
@@ -639,7 +573,6 @@ local SettingsDragHandle = Create("Frame", {
 }, Settings)
 MakeDraggable(Settings, SettingsDragHandle)
 
--- Floating drag with tap detection
 local floatingDragging = false
 local floatingMoved = false
 local floatingInput
@@ -685,9 +618,6 @@ Connect(UIS.InputEnded, function(input)
     end
 end)
 
---========================================================
--- SPEED CONTROLS
---========================================================
 local function UpdateSpeedInput(value)
     SelectedSpeed = value
     SpeedInput.Text = tostring(value)
@@ -723,7 +653,6 @@ Connect(ResetSpeedButton.Activated, function()
     end
 end)
 
--- FocusLost clamp
 Connect(SpeedInput.FocusLost, function()
     local value = tonumber(SpeedInput.Text)
     if not value or value < 1 or value > 100 then
@@ -733,9 +662,6 @@ Connect(SpeedInput.FocusLost, function()
     end
 end)
 
---========================================================
--- SPLASH (cooler intro, same 5s hold)
---========================================================
 Main.Visible = false
 Settings.Visible = false
 Floating.Visible = false
@@ -782,7 +708,6 @@ local Glow = Create("UIStroke", {
 }, SplashText)
 
 task.spawn(function()
-    -- fade in with a slight scale pop for a premium feel
     SplashText.Size = UDim2.new(1, -20, 0, 90)
     local introTween = TweenService:Create(
         SplashText,
@@ -804,7 +729,6 @@ task.spawn(function()
     glowTween:Play()
     introTween.Completed:Wait()
 
-    -- gentle breathing pulse while the brand is visible
     local pulse = 0
     local pulseConn = RunService.Heartbeat:Connect(function(dt)
         if Destroyed or not GUI.Parent then return end
@@ -857,15 +781,11 @@ task.spawn(function()
     log("intro complete")
 end)
 
---========================================================
--- CLEANUP
---========================================================
 local function Cleanup()
     if Destroyed then return end
     Destroyed = true
     Enabled = false
 
-    -- restore captured jump/speed on teardown
     local humanoid = GetHumanoid()
     if humanoid and humanoid.Health > 0 then
         pcall(function() humanoid.WalkSpeed = DefaultWalkSpeed end)
